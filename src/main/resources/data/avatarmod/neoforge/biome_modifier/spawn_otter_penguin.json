@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:snowy_plains",
+    "minecraft:ice_spikes",
+    "minecraft:frozen_ocean",
+    "minecraft:deep_frozen_ocean",
+    "minecraft:snowy_taiga"
+  ],
+  "spawners": {
+    "type": "avatarmod:otter_penguin",
+    "weight": 10,
+    "minCount": 3,
+    "maxCount": 6
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:sea_lantern"
+    },
+    "title": {
+      "translate": "advancement.avatarmod.lion_turtle_altar.title"
+    },
+    "description": {
+      "translate": "advancement.avatarmod.lion_turtle_altar.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "avatarmod:avatar/avatar_state"
+}

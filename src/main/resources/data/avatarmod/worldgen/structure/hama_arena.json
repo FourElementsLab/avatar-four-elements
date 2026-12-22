@@ -1,0 +1,7 @@
+{
+  "type": "avatarmod:hama_arena",
+  "biomes": "#avatarmod:has_structure/hama_arena",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

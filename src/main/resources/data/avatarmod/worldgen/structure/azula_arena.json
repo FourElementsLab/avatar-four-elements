@@ -1,0 +1,7 @@
+{
+  "type": "avatarmod:azula_arena",
+  "biomes": "#avatarmod:has_structure/azula_arena",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

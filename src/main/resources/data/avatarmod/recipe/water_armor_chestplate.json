@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "M M",
+    "MEM",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:leather"
+    },
+    "E": [
+      {
+        "item": "minecraft:lapis_lazuli"
+      },
+      {
+        "item": "minecraft:prismarine_shard"
+      }
+    ]
+  },
+  "result": {
+    "id": "avatarmod:water_armor_chestplate",
+    "count": 1
+  }
+}

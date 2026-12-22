@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MEM",
+    "M M"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:leather"
+    },
+    "E": [
+      {
+        "item": "minecraft:feather"
+      },
+      {
+        "item": "minecraft:white_wool"
+      }
+    ]
+  },
+  "result": {
+    "id": "avatarmod:air_armor_helmet",
+    "count": 1
+  }
+}

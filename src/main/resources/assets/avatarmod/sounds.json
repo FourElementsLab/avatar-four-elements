@@ -1,0 +1,500 @@
+{
+  "spirit_stage1_roku": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage1_roku",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage1_roku_uk": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage1_roku_uk",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage1_roku_ru": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage1_roku_ru",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage1_aang": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage1_aang",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage1_aang_uk": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage1_aang_uk",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage1_aang_ru": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage1_aang_ru",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage2_altar": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage2_altar",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage2_altar_uk": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage2_altar_uk",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage2_altar_ru": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage2_altar_ru",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_aang": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_aang",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_aang_uk": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_aang_uk",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_aang_ru": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_aang_ru",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_korra": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_korra",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_korra_uk": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_korra_uk",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_korra_ru": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_korra_ru",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_kyoshi": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_kyoshi",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_kyoshi_uk": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_kyoshi_uk",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_kyoshi_ru": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_kyoshi_ru",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_roku": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_roku",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_roku_uk": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_roku_uk",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_roku_ru": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_roku_ru",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage4_shattered": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage4_shattered",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage4_shattered_uk": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage4_shattered_uk",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage4_shattered_ru": {
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage4_shattered_ru",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage1_roku_es": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage1_roku_es",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage2_altar_es": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage2_altar_es",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_aang_es": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_aang_es",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_korra_es": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_korra_es",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_kyoshi_es": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_kyoshi_es",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_roku_es": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_roku_es",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage4_shattered_es": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage4_shattered_es",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage1_roku_fr": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage1_roku_fr",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage2_altar_fr": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage2_altar_fr",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_aang_fr": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_aang_fr",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_korra_fr": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_korra_fr",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_kyoshi_fr": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_kyoshi_fr",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_roku_fr": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_roku_fr",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage4_shattered_fr": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage4_shattered_fr",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage1_roku_pl": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage1_roku_pl",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage2_altar_pl": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage2_altar_pl",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_aang_pl": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_aang_pl",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_korra_pl": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_korra_pl",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_kyoshi_pl": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_kyoshi_pl",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_roku_pl": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_roku_pl",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage4_shattered_pl": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage4_shattered_pl",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage1_roku_pt": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage1_roku_pt",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage2_altar_pt": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage2_altar_pt",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_aang_pt": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_aang_pt",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_korra_pt": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_korra_pt",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_kyoshi_pt": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_kyoshi_pt",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage3_roku_pt": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage3_roku_pt",
+        "stream": true
+      }
+    ]
+  },
+  "spirit_stage4_shattered_pt": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "avatarmod:spirit/spirit_stage4_shattered_pt",
+        "stream": true
+      }
+    ]
+  },
+  "event_sozin_comet": {
+    "subtitle": "subtitles.avatarmod.event_sozin_comet",
+    "sounds": [
+      {
+        "name": "avatarmod:ambient/event_sozin_comet",
+        "stream": true
+      }
+    ]
+  },
+  "event_solar_eclipse": {
+    "subtitle": "subtitles.avatarmod.event_solar_eclipse",
+    "sounds": [
+      {
+        "name": "avatarmod:ambient/event_solar_eclipse",
+        "stream": true
+      }
+    ]
+  },
+  "event_agni_kai": {
+    "subtitle": "subtitles.avatarmod.event_agni_kai",
+    "sounds": [
+      {
+        "name": "avatarmod:ambient/event_agni_kai",
+        "stream": true
+      }
+    ]
+  },
+  "boss_azula": {
+    "subtitle": "subtitles.avatarmod.boss_azula",
+    "sounds": [
+      {
+        "name": "avatarmod:ambient/boss_azula",
+        "stream": true
+      }
+    ]
+  },
+  "boss_hama": {
+    "subtitle": "subtitles.avatarmod.boss_hama",
+    "sounds": [
+      {
+        "name": "avatarmod:ambient/boss_hama",
+        "stream": true
+      }
+    ]
+  },
+  "boss_combustion_man": {
+    "subtitle": "subtitles.avatarmod.boss_combustion_man",
+    "sounds": [
+      {
+        "name": "avatarmod:ambient/boss_combustion_man",
+        "stream": true
+      }
+    ]
+  }
+}

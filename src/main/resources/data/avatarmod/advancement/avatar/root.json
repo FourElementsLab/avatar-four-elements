@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "avatarmod:avatar_guide"
+    },
+    "title": {
+      "translate": "advancement.avatarmod.root.title"
+    },
+    "description": {
+      "translate": "advancement.avatarmod.root.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "avatarmod:textures/gui/advancements_bg.png"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "entries": [
+    "avatarmod:chests_scroll_air",
+    "avatarmod:chests_scroll_water",
+    "avatarmod:chests_scroll_earth",
+    "avatarmod:chests_scroll_fire",
+    "avatarmod:chests_scroll_ice",
+    "avatarmod:chests_scroll_sand",
+    "avatarmod:chests_scroll_metal",
+    "avatarmod:chests_scroll_lava",
+    "avatarmod:chests_scroll_spirit",
+    "avatarmod:chests_scroll_energy",
+    "avatarmod:chests_scroll_all"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "loader": "neoforge:obj",
+  "model": "avatarmod:models/glider/glider.obj",
+  "mtl_override": "avatarmod:models/glider/glider_advanced.mtl",
+  "flip_v": false
+}

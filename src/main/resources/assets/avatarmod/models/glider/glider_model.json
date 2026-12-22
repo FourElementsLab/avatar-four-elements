@@ -1,0 +1,5 @@
+{
+  "loader": "neoforge:obj",
+  "model": "avatarmod:models/glider/glider.obj",
+  "flip_v": false
+}

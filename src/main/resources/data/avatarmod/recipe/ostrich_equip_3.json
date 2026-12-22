@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "dmd",
+    "ses",
+    "d d"
+  ],
+  "key": {
+    "d": {
+      "item": "minecraft:diamond"
+    },
+    "m": {
+      "item": "minecraft:emerald"
+    },
+    "e": {
+      "item": "avatarmod:ostrich_equip_chain"
+    },
+    "s": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "avatarmod:ostrich_equip_plate",
+    "count": 1
+  }
+}

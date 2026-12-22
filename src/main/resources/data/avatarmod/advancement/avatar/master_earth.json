@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "avatarmod:earth_armor_helmet"
+    },
+    "title": {
+      "translate": "advancement.avatarmod.master_earth.title"
+    },
+    "description": {
+      "translate": "advancement.avatarmod.master_earth.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "avatarmod:avatar/sub_metal"
+}

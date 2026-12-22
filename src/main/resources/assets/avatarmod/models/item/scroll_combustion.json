@@ -1,0 +1,50 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "avatarmod:item/scroll_combustion"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "avatarmod:tier": 0.14
+      },
+      "model": "avatarmod:item/scroll_combustion_glow_1"
+    },
+    {
+      "predicate": {
+        "avatarmod:tier": 0.28
+      },
+      "model": "avatarmod:item/scroll_combustion_glow_2"
+    },
+    {
+      "predicate": {
+        "avatarmod:tier": 0.42
+      },
+      "model": "avatarmod:item/scroll_combustion_glow_3"
+    },
+    {
+      "predicate": {
+        "avatarmod:tier": 0.56
+      },
+      "model": "avatarmod:item/scroll_combustion_glow_4"
+    },
+    {
+      "predicate": {
+        "avatarmod:tier": 0.7
+      },
+      "model": "avatarmod:item/scroll_combustion_glow_5"
+    },
+    {
+      "predicate": {
+        "avatarmod:tier": 0.85
+      },
+      "model": "avatarmod:item/scroll_combustion_glow_6"
+    },
+    {
+      "predicate": {
+        "avatarmod:tier": 0.99
+      },
+      "model": "avatarmod:item/scroll_combustion_glow_7"
+    }
+  ]
+}

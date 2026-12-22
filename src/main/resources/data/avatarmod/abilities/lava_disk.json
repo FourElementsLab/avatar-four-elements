@@ -1,0 +1,70 @@
+{
+  "custom_properties": {
+    "xpOnHit": 3,
+    "level1": {
+      "tier": 2,
+      "chiCost": 3.5,
+      "cooldown": 60,
+      "exhaustion": 2.0,
+      "burnOut": 12.0,
+      "burnOutRecoverTick": 0.15,
+      "performanceAmount": 15,
+      "damage": 5.0,
+      "speed": 22.0,
+      "lifeTime": 50,
+      "size": 1.1
+    },
+    "level2": {
+      "tier": 2,
+      "chiCost": 3.2,
+      "cooldown": 55,
+      "exhaustion": 2.0,
+      "burnOut": 12.0,
+      "burnOutRecoverTick": 0.15,
+      "performanceAmount": 15,
+      "damage": 6.0,
+      "speed": 25.0,
+      "lifeTime": 50,
+      "size": 1.1
+    },
+    "level3": {
+      "tier": 3,
+      "chiCost": 3.0,
+      "cooldown": 50,
+      "exhaustion": 2.0,
+      "burnOut": 12.0,
+      "burnOutRecoverTick": 0.15,
+      "performanceAmount": 15,
+      "damage": 7.0,
+      "speed": 28.0,
+      "lifeTime": 50,
+      "size": 1.1
+    },
+    "level4_1": {
+      "tier": 4,
+      "chiCost": 3.5,
+      "cooldown": 45,
+      "exhaustion": 2.0,
+      "burnOut": 12.0,
+      "burnOutRecoverTick": 0.15,
+      "performanceAmount": 15,
+      "damage": 8.5,
+      "speed": 32.0,
+      "lifeTime": 50,
+      "size": 1.35
+    },
+    "level4_2": {
+      "tier": 4,
+      "chiCost": 3.5,
+      "cooldown": 40,
+      "exhaustion": 2.0,
+      "burnOut": 12.0,
+      "burnOutRecoverTick": 0.15,
+      "performanceAmount": 15,
+      "damage": 7.5,
+      "speed": 30.0,
+      "lifeTime": 70,
+      "size": 1.1
+    }
+  }
+}

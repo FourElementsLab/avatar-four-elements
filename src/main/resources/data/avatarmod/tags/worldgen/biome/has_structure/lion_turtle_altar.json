@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#minecraft:is_mountain",
+    "minecraft:stony_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:frozen_peaks",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:grove",
+    "minecraft:meadow"
+  ]
+}

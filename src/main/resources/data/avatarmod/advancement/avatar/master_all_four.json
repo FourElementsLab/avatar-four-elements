@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "avatarmod:scroll_all"
+    },
+    "title": {
+      "translate": "advancement.avatarmod.master_all_four.title"
+    },
+    "description": {
+      "translate": "advancement.avatarmod.master_all_four.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "avatarmod:avatar/root"
+}

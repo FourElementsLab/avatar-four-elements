@@ -1,0 +1,19 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:meadow",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:windswept_forest",
+    "minecraft:jagged_peaks",
+    "minecraft:frozen_peaks",
+    "minecraft:stony_peaks",
+    "minecraft:cherry_grove"
+  ],
+  "spawners": {
+    "type": "avatarmod:airbender",
+    "weight": 7,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

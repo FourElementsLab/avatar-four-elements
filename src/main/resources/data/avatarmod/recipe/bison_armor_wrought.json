@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "IGI",
+    "IAI",
+    "G G"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "A": {
+      "item": "avatarmod:bison_armor_chain"
+    }
+  },
+  "result": {
+    "id": "avatarmod:bison_armor_wrought",
+    "count": 1
+  }
+}

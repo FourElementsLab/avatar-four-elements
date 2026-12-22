@@ -1,0 +1,61 @@
+{
+  "custom_properties": {
+    "xpOnUse": 3,
+    "xpOnHit": 4,
+    "level1": {
+      "tier": 1,
+      "chiCost": 2.0,
+      "cooldown": 18,
+      "exhaustion": 1.5,
+      "burnOut": 8.0,
+      "burnOutRecoverTick": 0.6,
+      "range": 8.0,
+      "damage": 5.5,
+      "pullStrength": 0.58
+    },
+    "level2": {
+      "tier": 2,
+      "chiCost": 2.25,
+      "cooldown": 16,
+      "exhaustion": 1.8,
+      "burnOut": 10.0,
+      "burnOutRecoverTick": 0.75,
+      "range": 9.2,
+      "damage": 6.8,
+      "pullStrength": 0.66
+    },
+    "level3": {
+      "tier": 3,
+      "chiCost": 2.5,
+      "cooldown": 14,
+      "exhaustion": 2.0,
+      "burnOut": 12.0,
+      "burnOutRecoverTick": 0.9,
+      "range": 10.5,
+      "damage": 8.0,
+      "pullStrength": 0.74
+    },
+    "level4_1": {
+      "tier": 4,
+      "chiCost": 2.75,
+      "cooldown": 12,
+      "exhaustion": 2.2,
+      "burnOut": 14.0,
+      "burnOutRecoverTick": 1.0,
+      "range": 13.0,
+      "damage": 8.8,
+      "pullStrength": 0.88
+    },
+    "level4_2": {
+      "tier": 4,
+      "chiCost": 3.0,
+      "cooldown": 16,
+      "exhaustion": 2.5,
+      "burnOut": 15.0,
+      "burnOutRecoverTick": 1.0,
+      "range": 10.5,
+      "damage": 10.5,
+      "pullStrength": 0.78
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "avatarmod:scroll_energy"
+    },
+    "title": {
+      "translate": "advancement.avatarmod.sub_energy.title"
+    },
+    "description": {
+      "translate": "advancement.avatarmod.sub_energy.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "avatarmod:avatar/lion_turtle_altar"
+}

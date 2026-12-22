@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "avatarmod:lion_turtle_altar",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 73194285,
+    "spacing": 48,
+    "separation": 24
+  }
+}

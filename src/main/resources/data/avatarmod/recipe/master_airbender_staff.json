@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FMF",
+    "GBG",
+    "FMF"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:feather"
+    },
+    "M": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "avatarmod:basic_glider"
+    }
+  },
+  "result": {
+    "id": "avatarmod:master_glider",
+    "count": 1
+  }
+}

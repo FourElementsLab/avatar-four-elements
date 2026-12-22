@@ -1,0 +1,19 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:desert",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna",
+    "minecraft:stony_peaks"
+  ],
+  "spawners": {
+    "type": "avatarmod:firebender",
+    "weight": 7,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

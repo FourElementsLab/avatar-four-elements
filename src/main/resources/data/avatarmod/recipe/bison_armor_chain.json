@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CIC",
+    "CAC",
+    "I I"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "A": {
+      "item": "avatarmod:bison_armor_woven"
+    }
+  },
+  "result": {
+    "id": "avatarmod:bison_armor_chain",
+    "count": 1
+  }
+}

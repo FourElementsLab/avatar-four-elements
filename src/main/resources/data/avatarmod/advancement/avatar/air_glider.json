@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "avatarmod:basic_glider"
+    },
+    "title": {
+      "translate": "advancement.avatarmod.air_glider.title"
+    },
+    "description": {
+      "translate": "advancement.avatarmod.air_glider.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "avatarmod:avatar/air_base"
+}

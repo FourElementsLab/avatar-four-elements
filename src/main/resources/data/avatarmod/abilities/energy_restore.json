@@ -1,0 +1,21 @@
+{
+  "base": {
+    "chiCost": 0.0,
+    "cooldown": 200,
+    "xpOnUse": 5.0,
+    "tier": 3,
+    "exhaustion": 0.2,
+    "burnOut": 5.0
+  },
+  "levels": {
+    "1": {
+      "cooldown": 170
+    },
+    "2": {
+      "cooldown": 145
+    },
+    "3": {
+      "cooldown": 120
+    }
+  }
+}

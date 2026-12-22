@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "avatarmod:scroll_lava"
+    },
+    "title": {
+      "translate": "advancement.avatarmod.sub_lava.title"
+    },
+    "description": {
+      "translate": "advancement.avatarmod.sub_lava.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "avatarmod:avatar/earth_base"
+}

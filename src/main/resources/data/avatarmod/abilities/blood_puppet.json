@@ -1,0 +1,55 @@
+{
+  "custom_properties": {
+    "xpOnHit": 4,
+    "level1": {
+      "tier": 4,
+      "chiCost": 5.0,
+      "cooldown": 140,
+      "exhaustion": 3.0,
+      "burnOut": 20.0,
+      "burnOutRecoverTick": 0.12,
+      "performanceAmount": 25,
+      "duration": 90
+    },
+    "level2": {
+      "tier": 4,
+      "chiCost": 4.5,
+      "cooldown": 120,
+      "exhaustion": 3.0,
+      "burnOut": 20.0,
+      "burnOutRecoverTick": 0.12,
+      "performanceAmount": 25,
+      "duration": 110
+    },
+    "level3": {
+      "tier": 4,
+      "chiCost": 4.0,
+      "cooldown": 100,
+      "exhaustion": 3.0,
+      "burnOut": 20.0,
+      "burnOutRecoverTick": 0.12,
+      "performanceAmount": 25,
+      "duration": 130
+    },
+    "level4_1": {
+      "tier": 4,
+      "chiCost": 4.0,
+      "cooldown": 90,
+      "exhaustion": 3.0,
+      "burnOut": 20.0,
+      "burnOutRecoverTick": 0.12,
+      "performanceAmount": 25,
+      "duration": 160
+    },
+    "level4_2": {
+      "tier": 4,
+      "chiCost": 3.2,
+      "cooldown": 75,
+      "exhaustion": 3.0,
+      "burnOut": 20.0,
+      "burnOutRecoverTick": 0.12,
+      "performanceAmount": 25,
+      "duration": 140
+    }
+  }
+}

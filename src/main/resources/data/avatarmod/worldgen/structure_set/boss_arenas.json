@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "avatarmod:azula_arena",
+      "weight": 1
+    },
+    {
+      "structure": "avatarmod:hama_arena",
+      "weight": 1
+    },
+    {
+      "structure": "avatarmod:combustion_arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 91462837,
+    "spacing": 44,
+    "separation": 22
+  }
+}

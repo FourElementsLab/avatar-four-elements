@@ -1,0 +1,25 @@
+package com.crowsofwar.avatar.network.packets;
+
+import com.crowsofwar.avatar.Avatar;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+
+public record PacketSSendViewStatus(int mode) implements CustomPacketPayload {
+
+    public static final Type<PacketSSendViewStatus> TYPE =
+            new Type<>(ResourceLocation.fromNamespaceAndPath(Avatar.MODID, "s_send_view_status"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, PacketSSendViewStatus> STREAM_CODEC =
+            StreamCodec.composite(
+                    ByteBufCodecs.VAR_INT, PacketSSendViewStatus::mode,
+                    PacketSSendViewStatus::new
+            );
+
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+}

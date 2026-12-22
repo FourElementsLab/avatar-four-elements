@@ -1,0 +1,76 @@
+{
+  "custom_properties": {
+    "xpOnHit": 3,
+    "xpOnUse": 3,
+    "level1": {
+      "tier": 1,
+      "parentTier": 3,
+      "chiCost": 3.5,
+      "cooldown": 20,
+      "exhaustion": 1.5,
+      "burnOut": 8.0,
+      "burnOutRecoverTick": 0.5,
+      "performanceAmount": 18,
+      "damage": 3.5,
+      "range": 14.0,
+      "radius": 5.0,
+      "duration": 65
+    },
+    "level2": {
+      "tier": 1,
+      "parentTier": 3,
+      "chiCost": 3.85,
+      "cooldown": 25,
+      "exhaustion": 1.9,
+      "burnOut": 11.0,
+      "burnOutRecoverTick": 0.65,
+      "performanceAmount": 23,
+      "damage": 4.7,
+      "range": 15.5,
+      "radius": 5.75,
+      "duration": 77
+    },
+    "level3": {
+      "tier": 2,
+      "parentTier": 4,
+      "chiCost": 4.2,
+      "cooldown": 30,
+      "exhaustion": 2.3,
+      "burnOut": 14.0,
+      "burnOutRecoverTick": 0.8,
+      "performanceAmount": 28,
+      "damage": 5.9,
+      "range": 17.0,
+      "radius": 6.5,
+      "duration": 89
+    },
+    "level4_1": {
+      "tier": 2,
+      "parentTier": 4,
+      "chiCost": 4.55,
+      "cooldown": 35,
+      "exhaustion": 2.7,
+      "burnOut": 17.0,
+      "burnOutRecoverTick": 0.95,
+      "performanceAmount": 33,
+      "damage": 7.1,
+      "range": 18.5,
+      "radius": 7.25,
+      "duration": 101
+    },
+    "level4_2": {
+      "tier": 3,
+      "parentTier": 5,
+      "chiCost": 4.9,
+      "cooldown": 40,
+      "exhaustion": 3.1,
+      "burnOut": 20.0,
+      "burnOutRecoverTick": 1.1,
+      "performanceAmount": 38,
+      "damage": 8.3,
+      "range": 20.0,
+      "radius": 8.0,
+      "duration": 113
+    }
+  }
+}

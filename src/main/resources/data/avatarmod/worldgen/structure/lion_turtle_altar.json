@@ -1,0 +1,7 @@
+{
+  "type": "avatarmod:lion_turtle_altar",
+  "biomes": "#avatarmod:has_structure/lion_turtle_altar",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

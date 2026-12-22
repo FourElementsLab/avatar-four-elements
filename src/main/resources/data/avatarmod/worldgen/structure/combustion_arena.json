@@ -1,0 +1,7 @@
+{
+  "type": "avatarmod:combustion_arena",
+  "biomes": "#avatarmod:has_structure/combustion_arena",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

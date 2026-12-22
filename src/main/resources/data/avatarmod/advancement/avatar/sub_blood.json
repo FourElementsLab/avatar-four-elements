@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "avatarmod:scroll_blood"
+    },
+    "title": {
+      "translate": "advancement.avatarmod.sub_blood.title"
+    },
+    "description": {
+      "translate": "advancement.avatarmod.sub_blood.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "avatarmod:avatar/water_base"
+}

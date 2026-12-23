@@ -113,15 +113,7 @@ public class StatCtrlThrowWater extends StatusControl {
                     e -> e != owner && e.isAlive() && !hitTargets.contains(e));
             for (LivingEntity target : found) {
                 hitTargets.add(target);
-                DamageUtils.attackEntity(
-                        owner,
-                        target,
-                        AvatarDamageSource.create(level, AvatarDamageSource.WATER_ARC, arc, owner),
-                        damage,
-                        15,
-                        "water_arc",
-                        1.5F
-                );
+                DamageUtils.attackEntity(owner, target, AvatarDamageSource.create(level, AvatarDamageSource.WATER_ARC, arc, owner), damage, 15, "water_arc", 1.5F);
                 target.clearFire();
                 // Whip yank: pull distant targets closer, knock close targets back
                 Vec3 toOwner = owner.position().subtract(target.position());

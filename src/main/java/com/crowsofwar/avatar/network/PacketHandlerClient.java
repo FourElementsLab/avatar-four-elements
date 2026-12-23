@@ -2,6 +2,8 @@ package com.crowsofwar.avatar.network;
 
 import com.crowsofwar.avatar.client.SpiritRealmClientHandler;
 
+import com.crowsofwar.avatar.client.event.BendingAnimationHandler;
+import com.crowsofwar.avatar.network.packets.PacketCMeditate;
 import com.crowsofwar.avatar.network.packets.PacketCSpiritVoice;
 import com.crowsofwar.avatar.registry.AvatarSounds;
 import net.minecraft.client.Minecraft;
@@ -159,7 +161,10 @@ public final class PacketHandlerClient {
     }
 
     public static void handleUseAbility(PacketCUseAbility packet, IPayloadContext context) {
-        context.enqueueWork(() -> AvatarLog.debug("Client received ability execution notification: " + packet.abilityName()));
+        context.enqueueWork(() -> {
+            AvatarLog.debug("Client received ability execution notification: " + packet.abilityName());
+            BendingAnimationHandler.getInstance().triggerAbilityAnim(packet.bender(), packet.abilityName());
+        });
     }
 
     public static void handleClientGliding(PacketCClientGliding packet, IPayloadContext context) {
@@ -216,5 +221,9 @@ public final class PacketHandlerClient {
                 mc.getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0F));
             }
         });
+    }
+
+    public static void handleMeditate(PacketCMeditate packet, IPayloadContext context) {
+        context.enqueueWork(() -> BendingAnimationHandler.getInstance().setMeditating(packet.playerId(), packet.meditating()));
     }
 }

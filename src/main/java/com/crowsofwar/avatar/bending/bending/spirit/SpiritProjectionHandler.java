@@ -335,13 +335,8 @@ public class SpiritProjectionHandler extends TickHandler {
             }
         }
 
-        // Blue ghostly spirit particles around the projecting player
-        if (dur % 3 == 0) {
-            state.bodyLevel().sendParticles(SPIRIT_DUST, player.getX(), player.getY() + 0.9, player.getZ(), 4, 0.28, 0.45, 0.28, 0.02);
-        }
-        if (dur % 8 == 0) {
-            state.bodyLevel().sendParticles(AvatarParticles.AIR.get(), player.getX(), player.getY() + 0.8, player.getZ(), 2, 0.25, 0.35, 0.25, 0.02);
-        }
+        // Ambient astral aura particles are rendered client-side in SpiritProjectionClientHandler
+        // (hidden in first-person for the local player so they never block the camera view).
 
         // Enforce 64-block max distance from EntitySpiritBody
         if (player.level() == state.bodyLevel()) {

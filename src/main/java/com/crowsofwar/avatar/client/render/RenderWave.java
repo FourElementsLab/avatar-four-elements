@@ -16,7 +16,7 @@ public class RenderWave extends RenderModel<EntityWave> {
     @Override
     protected void preRenderTransform(EntityWave entity, float entityYaw, float partialTick, PoseStack poseStack) {
         super.preRenderTransform(entity, entityYaw, partialTick, poseStack);
-        float scale = Math.max(1.0F, entity.getBbWidth() * 0.5F);
+        float scale = Math.max(0.75F, entity.getBbWidth() * 0.5F);
         poseStack.scale(scale, scale, scale);
     }
 

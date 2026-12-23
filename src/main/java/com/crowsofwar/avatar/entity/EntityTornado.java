@@ -27,6 +27,10 @@ public class EntityTornado extends EntityOffensive {
         this.setEntitySize(2.0F, 5.0F);
     }
 
+    private float getMasteryScale() {
+        return Mth.clamp(this.getEntityHeight() / 5.0F, 0.85F, 1.80F);
+    }
+
     @Override
     protected boolean shouldDiscardOnBlockCollision() {
         return false;
@@ -39,11 +43,13 @@ public class EntityTornado extends EntityOffensive {
 
     @Override
     protected void spawnClientParticles() {
+        float scale = this.getMasteryScale();
         double baseAngle = this.tickCount * 0.72;
-        for (int i = 0; i < 14; i++) {
-            double frac = i / 14.0;
-            double h = 0.15 + frac * 5.0;
-            double radius = 0.35 + h * 0.38;
+        int count = Math.round(14 * Mth.clamp(scale, 0.9F, 1.45F));
+        for (int i = 0; i < count; i++) {
+            double frac = (double) i / count;
+            double h = 0.15 + frac * (5.0 * scale);
+            double radius = (0.35 + h * 0.36) * (0.80 + 0.20 * scale);
             double angle = baseAngle + i * 0.95;
             double px = this.getX() + Math.cos(angle) * radius;
             double py = this.getY() + h;
@@ -57,11 +63,12 @@ public class EntityTornado extends EntityOffensive {
         }
         if (this.tickCount % 2 == 0) {
             double ang = baseAngle * 1.3;
+            double baseR = 0.6 * scale;
             this.level().addParticle(
                     ParticleTypes.CAMPFIRE_COSY_SMOKE,
-                    this.getX() + Math.cos(ang) * 0.6,
+                    this.getX() + Math.cos(ang) * baseR,
                     this.getY() + 0.2,
-                    this.getZ() + Math.sin(ang) * 0.6,
+                    this.getZ() + Math.sin(ang) * baseR,
                     -Math.sin(ang) * 0.18, 0.08, Math.cos(ang) * 0.18
             );
         }
@@ -94,10 +101,11 @@ public class EntityTornado extends EntityOffensive {
         hugTerrain();
 
         LivingEntity owner = this.getOwner();
-        double pullRadius = 5.5;
+        float scale = this.getMasteryScale();
+        double pullRadius = 5.5 * (0.85 + 0.15 * scale);
         List<Entity> nearby = this.level().getEntities(
                 this,
-                this.getBoundingBox().inflate(pullRadius, 3.0, pullRadius),
+                this.getBoundingBox().inflate(pullRadius, 3.0 * scale, pullRadius),
                 this::canCollideWith
         );
         DamageSource src = owner != null ? AvatarDamageSource.causeAirDamage(this.level(), this, owner) : null;
@@ -109,7 +117,7 @@ public class EntityTornado extends EntityOffensive {
             double horizDist = toCenter.length();
 
             double relY = Math.max(0.0, target.getY() - this.getY());
-            double orbitRadius = 0.85 + Math.min(1.5, relY * 0.25);
+            double orbitRadius = (0.85 + Math.min(1.5, relY * 0.25)) * (0.85 + 0.15 * scale);
 
             Vec3 radialDir;
             if (horizDist > 0.05) {
@@ -132,7 +140,7 @@ public class EntityTornado extends EntityOffensive {
                 Vec3 tangent = new Vec3(-radialDir.z, 0.0, radialDir.x).scale(0.46 + 0.14 * this.pullStrength);
 
                 // Smoothly lift and bob inside the tornado column
-                double desiredY = this.getY() + 2.6 + Math.sin(this.tickCount * 0.25 + target.getId()) * 0.7;
+                double desiredY = this.getY() + (2.6 * scale) + Math.sin(this.tickCount * 0.25 + target.getId()) * 0.7;
                 double liftY = Mth.clamp((desiredY - target.getY()) * 0.24, -0.15, 0.34);
 
                 // Carry target along with the tornado's own movement velocity

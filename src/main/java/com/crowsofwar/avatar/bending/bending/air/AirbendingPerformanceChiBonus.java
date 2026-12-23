@@ -1,6 +1,7 @@
 package com.crowsofwar.avatar.bending.bending.air;
 
 import com.crowsofwar.avatar.Avatar;
+import com.crowsofwar.avatar.util.AvatarPlayerTick;
 import com.crowsofwar.avatar.util.data.BendingData;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -22,7 +23,7 @@ public final class AirbendingPerformanceChiBonus {
         if (data != null && data.hasBendingId(Airbending.ID)) {
             double score = data.getPerformance().getScore();
             if (score > 10.0) {
-                data.chi().changeTotalChi((float) (score * 0.002));
+                AvatarPlayerTick.addPassiveElementChi(data, (float) (score * 0.004));
             }
         }
     }

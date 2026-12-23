@@ -2,6 +2,10 @@ package com.crowsofwar.avatar.client;
 
 import com.crowsofwar.avatar.Avatar;
 import com.crowsofwar.avatar.bending.bending.spirit.SpiritProjectionHandler;
+import com.crowsofwar.avatar.registry.AvatarParticles;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import org.joml.Vector3f;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -31,6 +35,7 @@ import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 @EventBusSubscriber(modid = Avatar.MODID, value = Dist.CLIENT)
 public class SpiritProjectionClientHandler {
     private static final int GHOST_TINT_ARGB = 0x6E8EEBFF; // Translucent luminous cyan-white
+    private static final DustParticleOptions SPIRIT_AURA_DUST = new DustParticleOptions(new Vector3f(0.32F, 0.90F, 1.0F), 0.85F);
 
     @SubscribeEvent
     public static void onMovementInputUpdate(MovementInputUpdateEvent event) {
@@ -85,6 +90,33 @@ public class SpiritProjectionClientHandler {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null && SpiritProjectionHandler.isProjecting(mc.player)) {
             event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onClientPlayerTick(PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (!player.level().isClientSide || !SpiritProjectionHandler.isProjecting(player)) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        // Never spawn aura particles inside the local player's first-person camera view
+        if (player == mc.player && mc.options.getCameraType().isFirstPerson()) {
+            return;
+        }
+        if (player.tickCount % 4 == 0) {
+            for (int i = 0; i < 2; i++) {
+                double ox = (player.getRandom().nextDouble() - 0.5) * 0.6;
+                double oy = 0.25 + player.getRandom().nextDouble() * 1.1;
+                double oz = (player.getRandom().nextDouble() - 0.5) * 0.6;
+                player.level().addParticle(SPIRIT_AURA_DUST, player.getX() + ox, player.getY() + oy, player.getZ() + oz, 0.0, 0.015, 0.0);
+            }
+        }
+        if (player.tickCount % 10 == 0) {
+            double ox = (player.getRandom().nextDouble() - 0.5) * 0.5;
+            double oy = 0.3 + player.getRandom().nextDouble() * 0.9;
+            double oz = (player.getRandom().nextDouble() - 0.5) * 0.5;
+            player.level().addParticle(AvatarParticles.AIR.get(), player.getX() + ox, player.getY() + oy, player.getZ() + oz, 0.0, 0.02, 0.0);
         }
     }
 }

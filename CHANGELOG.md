@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.2.2-beta] — Mixin Animations, Meditation, 3D Visuals & Balance
+- **Player Mixin Animations & Meditation:**
+  - Added `PlayerModelMixin` + `avatarmod.mixins.json` (registered via `[[mixins]]` in `neoforge.mods.toml`) and expanded `BendingAnimationHandler` for full procedural player bending and meditation animations.
+  - Added meditation sync packets (`PacketCMeditate`, `PacketSMeditate`) and updated `SpiritProjectionHandler`, `SpiritProjectionClientHandler`, `RenderSpiritBody`, and `SpiritCutsceneHandler`.
+- **3D Visuals & Renderers:**
+  - Overhauled `RenderAvatarSphere`, `RenderWaterArc`, `RenderWaterWhip`, `RenderWaterBubble`, `RenderWaterCannon`, `RenderWave`, `RenderCloudburst`, `RenderAirGust`, and added shared 3D helpers in `RenderUtils`.
+  - Updated entity textures (`air-bubble.png`, `wave.png`) and added mastery-based visual scaling (`AvatarPlayerTick.getMasteryVisualScale`) across core elemental abilities.
+- **UI & Gameplay Polish:**
+  - Upgraded `SkillsGui` with centered card-snapping carousel, clean scissor clipping, and smooth scrolling.
+  - Updated `AvatarUiRenderer` shield HUD (including `∞` indicator for unbreakable Air Bubble tier).
+  - Rebalanced Chi regeneration and capacity in `ConfigChi` (`regenPerSecond: 0.50`, `availablePerSecond: 1.5`, `maxAvailableChi: 15.0`) and refined `Cloudburst`, `Water Arc`, `Water Whip`, `Fireball`, `Floating Block`, and `Lightning Spear` behaviors.
+
 ## [3.2.0-beta] — Avatar: Four Elements (NeoForge 1.21.1)
 
 ### Rebranding & Metadata

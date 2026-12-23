@@ -5,6 +5,7 @@ import com.crowsofwar.avatar.bending.bending.BendingAi;
 import com.crowsofwar.avatar.entity.EntityFireball;
 import com.crowsofwar.avatar.entity.data.FireballBehavior;
 import com.crowsofwar.avatar.registry.AvatarEntities;
+import com.crowsofwar.avatar.util.AvatarPlayerTick;
 import com.crowsofwar.avatar.util.data.Bender;
 import com.crowsofwar.avatar.util.data.StatusControlController;
 import com.crowsofwar.avatar.util.data.ctx.AbilityContext;
@@ -33,6 +34,7 @@ public class AbilityFireball extends Ability {
             fireball.setOwner(entity);
             fireball.setFireballBehavior(new FireballBehavior.PlayerControlled());
             fireball.setDamage(this.getProperty(DAMAGE, ctx, 5.0F));
+            fireball.setSize(AvatarPlayerTick.getMasteryVisualScale(entity));
             level.addFreshEntity(fireball);
             ctx.getData().addStatusControl(StatusControlController.THROW_FIREBALL);
         }

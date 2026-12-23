@@ -57,6 +57,7 @@ public class SkillsGui extends AbstractContainerScreen<ContainerSkillsGui> imple
     private final List<AbilityCard> cards = new ArrayList<>();
     private final UiComponentHandler tabHandler = new UiComponentHandler();
     private float scroll = 0.0F;
+    private int firstVisibleIndex = 0;
     @Nullable
     private WindowAbility openWindow;
     private boolean avatarStateTabOpen = false;
@@ -155,8 +156,29 @@ public class SkillsGui extends AbstractContainerScreen<ContainerSkillsGui> imple
         updateCardPositions();
     }
 
+    private int getVisibleCardCount() {
+        if (this.cards.isEmpty()) {
+            return 0;
+        }
+        int availW = Math.max(AbilityCard.CARD_SIZE, this.width - 56);
+        int fit = 1 + Math.max(0, (availW - AbilityCard.CARD_SIZE) / CARD_SPACING);
+        return Math.max(1, Math.min(this.cards.size(), fit));
+    }
+
+    private int getMaxFirstVisibleIndex() {
+        return Math.max(0, this.cards.size() - getVisibleCardCount());
+    }
+
     private int getCarouselViewportWidth() {
-        return Math.max(AbilityCard.CARD_SIZE, this.width - 44);
+        int count = getVisibleCardCount();
+        if (count <= 0) {
+            return 0;
+        }
+        return (count - 1) * CARD_SPACING + AbilityCard.CARD_SIZE;
+    }
+
+    private int getCarouselViewportLeft() {
+        return (this.width - getCarouselViewportWidth()) / 2;
     }
 
     private int getCarouselContentWidth() {
@@ -167,22 +189,38 @@ public class SkillsGui extends AbstractContainerScreen<ContainerSkillsGui> imple
     }
 
     private void clampScroll() {
-        int viewportW = getCarouselViewportWidth();
-        int contentW = getCarouselContentWidth();
-        if (contentW <= viewportW) {
+        int maxIdx = getMaxFirstVisibleIndex();
+        this.firstVisibleIndex = Mth.clamp(this.firstVisibleIndex, 0, maxIdx);
+        float target = -this.firstVisibleIndex * (float) CARD_SPACING;
+        float maxScroll = maxIdx * (float) CARD_SPACING;
+        this.scroll = Mth.clamp(this.scroll, -maxScroll, 0.0F);
+        if (maxIdx == 0) {
             this.scroll = 0.0F;
-        } else {
-            float maxScroll = contentW - viewportW;
-            this.scroll = Mth.clamp(this.scroll, -maxScroll, 0.0F);
+        } else if (Math.abs(this.scroll - target) < 0.25F) {
+            this.scroll = target;
         }
     }
 
+    private void stepCarousel(int delta) {
+        int maxIdx = getMaxFirstVisibleIndex();
+        if (maxIdx <= 0) {
+            this.firstVisibleIndex = 0;
+            this.scroll = 0.0F;
+            return;
+        }
+        this.firstVisibleIndex = Mth.clamp(this.firstVisibleIndex + delta, 0, maxIdx);
+    }
+
     private void updateCardPositions() {
-        int viewportW = getCarouselViewportWidth();
-        int contentW = getCarouselContentWidth();
-        float baseX = contentW <= viewportW
-                ? (this.width - contentW) / 2.0F
-                : 22.0F + this.scroll;
+        clampScroll();
+        float target = -this.firstVisibleIndex * (float) CARD_SPACING;
+        if (Math.abs(this.scroll - target) > 0.25F) {
+            this.scroll += (target - this.scroll) * 0.28F;
+        } else {
+            this.scroll = target;
+        }
+
+        float baseX = getCarouselViewportLeft() + this.scroll;
         float baseY = (this.height - AbilityCard.CARD_SIZE) / 2.0F;
 
         for (int i = 0; i < this.cards.size(); i++) {
@@ -496,21 +534,26 @@ public class SkillsGui extends AbstractContainerScreen<ContainerSkillsGui> imple
             renderAvatarStatePanel(graphics, mouseX, mouseY);
         } else {
             updateCardPositions();
-            graphics.enableScissor(20, 26, this.width - 20, this.height - 34);
+            int viewportLeft = getCarouselViewportLeft();
+            int viewportRight = viewportLeft + getCarouselViewportWidth();
+            int scissorLeft = Math.max(0, viewportLeft + 6);
+            int scissorRight = Math.min(this.width, viewportRight - 6);
+            graphics.enableScissor(scissorLeft, 26, scissorRight, this.height - 34);
             for (AbilityCard card : this.cards) {
                 card.draw(graphics, partialTicks, mouseX, mouseY);
             }
             graphics.disableScissor();
 
-            int viewportW = getCarouselViewportWidth();
-            int contentW = getCarouselContentWidth();
-            if (contentW > viewportW) {
+            int maxIdx = getMaxFirstVisibleIndex();
+            if (maxIdx > 0) {
                 int arrowY = this.height / 2 - 4;
-                if (this.scroll < -1.0F) {
-                    graphics.drawCenteredString(this.font, ChatFormatting.BOLD + "<", 10, arrowY, 0xFFFFFF);
+                int leftArrowX = Math.max(10, viewportLeft - 10);
+                int rightArrowX = Math.min(this.width - 10, viewportRight + 10);
+                if (this.firstVisibleIndex > 0) {
+                    graphics.drawCenteredString(this.font, ChatFormatting.BOLD + "<", leftArrowX, arrowY, 0xFFFFFF);
                 }
-                if (this.scroll > -(contentW - viewportW) + 1.0F) {
-                    graphics.drawCenteredString(this.font, ChatFormatting.BOLD + ">", this.width - 10, arrowY, 0xFFFFFF);
+                if (this.firstVisibleIndex < maxIdx) {
+                    graphics.drawCenteredString(this.font, ChatFormatting.BOLD + ">", rightArrowX, arrowY, 0xFFFFFF);
                 }
             }
         }
@@ -872,9 +915,8 @@ public class SkillsGui extends AbstractContainerScreen<ContainerSkillsGui> imple
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if (this.openWindow == null && !this.avatarStateTabOpen) {
-            this.scroll += (float) (scrollY * 40.0);
-            clampScroll();
+        if (this.openWindow == null && !this.avatarStateTabOpen && Math.abs(scrollY) > 0.01) {
+            stepCarousel(scrollY > 0 ? -1 : 1);
             updateCardPositions();
             return true;
         }
@@ -891,16 +933,16 @@ public class SkillsGui extends AbstractContainerScreen<ContainerSkillsGui> imple
         }
 
         int arrowY = this.height / 2;
-        if (button == 0 && Math.abs(mouseY - arrowY) <= 20) {
-            if (mouseX <= 20) {
-                this.scroll += CARD_SPACING;
-                clampScroll();
+        int viewportLeft = getCarouselViewportLeft();
+        int viewportRight = viewportLeft + getCarouselViewportWidth();
+        if (button == 0 && !this.avatarStateTabOpen && Math.abs(mouseY - arrowY) <= 24) {
+            if (mouseX <= Math.max(24, viewportLeft + 6) && this.firstVisibleIndex > 0) {
+                stepCarousel(-1);
                 updateCardPositions();
                 return true;
             }
-            if (mouseX >= this.width - 20) {
-                this.scroll -= CARD_SPACING;
-                clampScroll();
+            if (mouseX >= Math.min(this.width - 24, viewportRight - 6) && this.firstVisibleIndex < getMaxFirstVisibleIndex()) {
+                stepCarousel(1);
                 updateCardPositions();
                 return true;
             }
@@ -922,7 +964,7 @@ public class SkillsGui extends AbstractContainerScreen<ContainerSkillsGui> imple
             return true;
         }
 
-        if (mouseX >= 16 && mouseX <= this.width - 16) {
+        if (mouseX >= viewportLeft + 6 && mouseX <= viewportRight - 6) {
             for (AbilityCard card : this.cards) {
                 if (card.isMouseHover(mouseX, mouseY) && card.click(button)) {
                     return true;
@@ -956,14 +998,12 @@ public class SkillsGui extends AbstractContainerScreen<ContainerSkillsGui> imple
             return super.keyPressed(keyCode, scanCode, modifiers);
         }
         if (keyCode == GLFW.GLFW_KEY_LEFT || keyCode == GLFW.GLFW_KEY_A) {
-            this.scroll += 50.0F;
-            clampScroll();
+            stepCarousel(-1);
             updateCardPositions();
             return true;
         }
         if (keyCode == GLFW.GLFW_KEY_RIGHT || keyCode == GLFW.GLFW_KEY_D) {
-            this.scroll -= 50.0F;
-            clampScroll();
+            stepCarousel(1);
             updateCardPositions();
             return true;
         }

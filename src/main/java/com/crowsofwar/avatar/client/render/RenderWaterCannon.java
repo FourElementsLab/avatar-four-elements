@@ -13,6 +13,7 @@ import net.minecraft.util.Mth;
 
 public class RenderWaterCannon extends EntityRenderer<EntityWaterCannon> {
     private static final ResourceLocation WATER_TEXTURE = ResourceLocation.withDefaultNamespace("textures/block/water_still.png");
+    private static final int WATER_FRAMES = 32;
 
     public RenderWaterCannon(EntityRendererProvider.Context context) {
         super(context);
@@ -29,8 +30,13 @@ public class RenderWaterCannon extends EntityRenderer<EntityWaterCannon> {
         poseStack.mulPose(Axis.XP.rotationDegrees(-pitch));
         poseStack.mulPose(Axis.ZP.rotationDegrees(spin));
         poseStack.scale(0.85F, 0.85F, 1.8F);
+
+        int frame = (entity.tickCount / 2) % WATER_FRAMES;
+        float v0 = (float) frame / WATER_FRAMES;
+        float v1 = (float) (frame + 1) / WATER_FRAMES;
+
         VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(WATER_TEXTURE));
-        RenderUtils.drawTexturedCube(poseStack, consumer, size, packedLight, 0xCC3F76E4);
+        RenderUtils.drawTexturedCube(poseStack, consumer, size, 0.0F, 1.0F, v0, v1, packedLight, 0xCC3F76E4);
         poseStack.popPose();
         super.render(entity, entityYaw, partialTick, poseStack, buffer, packedLight);
     }

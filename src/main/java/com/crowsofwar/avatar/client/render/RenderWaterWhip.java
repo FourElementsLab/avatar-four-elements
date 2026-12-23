@@ -1,7 +1,7 @@
 package com.crowsofwar.avatar.client.render;
 
-import com.crowsofwar.avatar.Avatar;
 import com.crowsofwar.avatar.entity.EntityWaterWhip;
+import com.crowsofwar.avatar.util.AvatarPlayerTick;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -17,11 +17,12 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 /**
- * Renders EntityWaterWhip both as a gently undulating coiled water ribbon in the bender's hand
- * while ready, and as a full-range 14-segment sweeping 3D water whip during each lash.
+ * Renders EntityWaterWhip as a continuous 3D square-section volumetric water tube
+ * (instead of flat crossed planes), tapering smoothly from the bender's hand to a foaming crest tip.
  */
 public class RenderWaterWhip extends EntityRenderer<EntityWaterWhip> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Avatar.MODID, "textures/entity/water_whip.png");
+    private static final ResourceLocation WATER_TEXTURE = ResourceLocation.withDefaultNamespace("textures/block/water_still.png");
+    private static final int WATER_FRAMES = 32;
 
     public RenderWaterWhip(EntityRendererProvider.Context context) {
         super(context);
@@ -43,40 +44,52 @@ public class RenderWaterWhip extends EntityRenderer<EntityWaterWhip> {
                 ? Mth.clamp((entity.getSwingTick() - 1 + partialTick) / duration, 0.0F, 1.0F)
                 : 0.0F;
         float idleTime = entity.tickCount + partialTick;
+        float masteryScale = Mth.clamp(AvatarPlayerTick.getMasteryVisualScale(owner), 0.90F, 1.35F);
 
-        VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(TEXTURE));
+        int frame = (entity.tickCount / 2) % WATER_FRAMES;
+        float v0 = (float) frame / WATER_FRAMES;
+        float v1 = (float) (frame + 1) / WATER_FRAMES;
+
+        VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(WATER_TEXTURE));
         int segments = swinging ? 14 : 10;
-        Vec3[] pts = new Vec3[segments + 1];
+        Vector3f[] pts = new Vector3f[segments + 1];
+        float[] widths = new float[segments + 1];
+        int[] colors = new int[segments + 1];
+
         for (int i = 0; i <= segments; i++) {
             float s = (float) i / segments;
             Vec3 worldPt = swinging
                     ? entity.sampleWhipPoint(handPos, progress, s)
                     : entity.sampleIdlePoint(handPos, idleTime, s);
-            pts[i] = worldPt.subtract(entityPos);
+            Vec3 rel = worldPt.subtract(entityPos);
+            pts[i] = new Vector3f((float) rel.x, (float) rel.y, (float) rel.z);
+            float baseWidth = swinging
+                    ? Mth.lerp(s, 0.165F, 0.055F)
+                    : Mth.lerp(s, 0.105F, 0.042F);
+            widths[i] = baseWidth * masteryScale;
+            colors[i] = (s > 0.78F) ? 0xE6C6F4FF : 0xD83B8CFF;
         }
 
         poseStack.pushPose();
-        for (int i = 0; i < segments; i++) {
-            float s = (float) i / segments;
-            float width = swinging
-                    ? Mth.lerp(s, 0.21F, 0.065F)
-                    : Mth.lerp(s, 0.13F, 0.045F);
-            int color = (s > 0.78F) ? 0xEEB8F0FF : 0xDC3C98FF;
-            RenderUtils.drawRibbonSegment(
-                    poseStack,
-                    consumer,
-                    new Vector3f((float) pts[i].x, (float) pts[i].y, (float) pts[i].z),
-                    new Vector3f((float) pts[i + 1].x, (float) pts[i + 1].y, (float) pts[i + 1].z),
-                    width,
-                    packedLight,
-                    color
-            );
-        }
+        float uScroll = -idleTime * 0.08F;
+        RenderUtils.drawBoxChain(
+                poseStack,
+                consumer,
+                pts,
+                widths,
+                colors,
+                uScroll,
+                0.65F,
+                v0,
+                v1,
+                packedLight,
+                true
+        );
 
-        // Foaming water crest at the whip tip
-        Vec3 tip = pts[segments];
+        // Foaming water crest cube at the whip tip
+        Vector3f tip = pts[segments];
         poseStack.translate(tip.x, tip.y, tip.z);
-        RenderUtils.drawTexturedCube(poseStack, consumer, swinging ? 0.16F : 0.09F, packedLight, 0xF0E6FAFF);
+        RenderUtils.drawTexturedCube(poseStack, consumer, (swinging ? 0.17F : 0.10F) * masteryScale, 0.0F, 1.0F, v0, v1, packedLight, 0xF0E6FAFF);
         poseStack.popPose();
 
         super.render(entity, entityYaw, partialTick, poseStack, buffer, packedLight);
@@ -117,6 +130,6 @@ public class RenderWaterWhip extends EntityRenderer<EntityWaterWhip> {
 
     @Override
     public ResourceLocation getTextureLocation(EntityWaterWhip entity) {
-        return TEXTURE;
+        return WATER_TEXTURE;
     }
 }

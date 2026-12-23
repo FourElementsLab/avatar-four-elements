@@ -36,6 +36,8 @@ import com.crowsofwar.avatar.network.packets.PacketSUseStatusControl;
 import com.crowsofwar.avatar.common.AvatarStateHandler;
 import com.crowsofwar.avatar.common.ElementalResonanceHandler;
 import com.crowsofwar.avatar.common.WorldCelestialEvents;
+import com.crowsofwar.avatar.network.packets.PacketCMeditate;
+import com.crowsofwar.avatar.network.packets.PacketSMeditate;
 import com.crowsofwar.avatar.network.packets.PacketSToggleAvatarState;
 import com.crowsofwar.avatar.network.packets.PacketSWallJump;
 import com.crowsofwar.avatar.network.packets.glider.PacketCSyncGliderDataToClient;
@@ -47,6 +49,7 @@ import com.crowsofwar.avatar.util.data.BendingData;
 import com.crowsofwar.avatar.util.data.DataCategory;
 import com.crowsofwar.avatar.util.data.GliderData;
 import com.crowsofwar.avatar.util.data.StatusControl;
+import com.crowsofwar.avatar.util.data.StatusControlController;
 import com.crowsofwar.avatar.util.data.WallJumpManager;
 import com.crowsofwar.avatar.util.data.ctx.AbilityContext;
 import com.crowsofwar.avatar.util.data.ctx.BendingContext;
@@ -184,9 +187,16 @@ public final class PacketHandlerServer {
             BendingData data = BendingData.get(player);
             if (control != null && data.hasStatusControl(control)) {
                 BendingContext ctx = new BendingContext(data, player, packet.raytrace());
+                String animName = mapStatusControlToAnim(control);
                 if (control.execute(ctx)) {
                     player.swing(InteractionHand.MAIN_HAND, true);
                     data.removeStatusControl(control);
+                }
+                if (animName != null) {
+                    AvatarNetwork.sendToPlayersTrackingEntityAndSelf(
+                            player,
+                            new PacketCUseAbility(animName, packet.raytrace(), false, player.getUUID())
+                    );
                 }
                 syncDirtyData(player, data);
             }
@@ -517,5 +527,39 @@ public final class PacketHandlerServer {
                 AvatarStateHandler.tryManualToggle(player);
             }
         });
+    }
+
+    public static void handleMeditate(PacketSMeditate packet, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (context.player() instanceof ServerPlayer player) {
+                AvatarNetwork.sendToPlayersTrackingEntityAndSelf(
+                        player,
+                        new PacketCMeditate(player.getUUID(), packet.meditating())
+                );
+            }
+        });
+    }
+
+    private static String mapStatusControlToAnim(StatusControl control) {
+        if (control == StatusControlController.LASH_WATER_WHIP) return "water_whip";
+        if (control == StatusControlController.THROW_WATER) return "water_arc";
+        if (control == StatusControlController.THROW_BLOCK) return "earth_control";
+        if (control == StatusControlController.PLACE_BLOCK) return "restore";
+        if (control == StatusControlController.PLACE_WALL || control == StatusControlController.SHOOT_WALL
+                || control == StatusControlController.PUSH_WALL || control == StatusControlController.PULL_WALL) return "wall";
+        if (control == StatusControlController.THROW_FIREBALL) return "fireball";
+        if (control == StatusControlController.FLAME_STRIKE_MAIN || control == StatusControlController.FLAME_STRIKE_OFF) return "flame_strike";
+        if (control == StatusControlController.THROW_CLOUDBURST) return "cloudburst";
+        if (control == StatusControlController.SHOOT_AIR_BURST || control == StatusControlController.RELEASE_AIR_BURST) return "air_burst";
+        if (control == StatusControlController.SHOOT_TORNADO || control == StatusControlController.SUMMON_TORNADO) return "tornado";
+        if (control == StatusControlController.THROW_LIGHTNINGSPEAR) return "lightning_spear";
+        if (control == StatusControlController.DEFLECT_LIGHTNING) return "lightning_redirect";
+        if (control == StatusControlController.REDIRECT_FIRE) return "fire_redirect";
+        if (control == StatusControlController.EARTH_REDIRECT) return "earth_redirect";
+        if (control == StatusControlController.RELEASE_EARTH_SPIKE) return "earth_spikes";
+        if (control == StatusControlController.BURST_WATER || control == StatusControlController.RELEASE_WATER) return "water_blast";
+        if (control == StatusControlController.AIR_JUMP) return "air_jump";
+        if (control == StatusControlController.METAL_CABLE_GRAPPLE) return "metal_cables";
+        return null;
     }
 }

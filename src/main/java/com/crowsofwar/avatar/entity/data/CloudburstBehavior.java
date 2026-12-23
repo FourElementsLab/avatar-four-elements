@@ -48,7 +48,10 @@ public abstract class CloudburstBehavior extends Behavior<EntityCloudBall> {
             if (!entity.level().isClientSide) {
                 BendingData data = BendingData.get(owner);
                 if (data == null || !data.hasStatusControl(StatusControlController.THROW_CLOUDBURST) || entity.tickCount > 120) {
-                    entity.setVelocity(owner.getLookAngle().scale(1.35));
+                    if (data != null && data.hasStatusControl(StatusControlController.THROW_CLOUDBURST)) {
+                        data.removeStatusControl(StatusControlController.THROW_CLOUDBURST);
+                    }
+                    entity.setVelocity(owner.getLookAngle().scale(1.3));
                     return new Thrown();
                 }
             }

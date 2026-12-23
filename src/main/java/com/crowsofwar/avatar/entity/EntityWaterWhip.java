@@ -310,8 +310,13 @@ public class EntityWaterWhip extends AvatarEntity {
         if (this.level().isClientSide) {
             Vec3 tip = sampleWhipPoint(anchor, progress, 1.0F);
             Vec3 mid = sampleWhipPoint(anchor, progress, 0.65F);
-            this.level().addParticle(ParticleTypes.SPLASH, tip.x, tip.y, tip.z, 0.0, 0.06, 0.0);
+            Vec3 nearTip = sampleWhipPoint(anchor, progress, 0.85F);
+            this.level().addParticle(ParticleTypes.SPLASH, tip.x, tip.y, tip.z, 0.0, 0.07, 0.0);
+            this.level().addParticle(ParticleTypes.SPLASH, nearTip.x, nearTip.y, nearTip.z, 0.0, 0.05, 0.0);
             this.level().addParticle(ParticleTypes.BUBBLE_POP, mid.x, mid.y, mid.z, 0.0, 0.03, 0.0);
+            if (this.tickCount % 2 == 0) {
+                this.level().addParticle(ParticleTypes.CLOUD, tip.x, tip.y + 0.05, tip.z, 0.0, 0.02, 0.0);
+            }
             return;
         }
 
@@ -345,15 +350,7 @@ public class EntityWaterWhip extends AvatarEntity {
                     e -> e != owner && e.isAlive() && !hitTargets.contains(e.getUUID()) && DamageUtils.isDamageable(owner, e));
             for (LivingEntity target : targets) {
                 hitTargets.add(target.getUUID());
-                DamageUtils.attackEntity(
-                        owner,
-                        target,
-                        AvatarDamageSource.causeWaterDamage(this.level(), this, owner),
-                        this.whipDamage,
-                        15,
-                        "water_whip",
-                        0.0F
-                );
+                DamageUtils.attackEntity(owner, target, AvatarDamageSource.causeWaterDamage(this.level(), this, owner), this.whipDamage, 15, "water_whip", 0.0F);
                 target.clearFire();
 
                 Vec3 delta = pullMode
@@ -371,7 +368,9 @@ public class EntityWaterWhip extends AvatarEntity {
                 target.hurtMarked = true;
 
                 if (this.level() instanceof ServerLevel sl) {
-                    sl.sendParticles(ParticleTypes.SPLASH, target.getX(), target.getY() + 1.0, target.getZ(), 14, 0.35, 0.35, 0.35, 0.10);
+                    sl.sendParticles(ParticleTypes.SPLASH, target.getX(), target.getY() + 1.0, target.getZ(), 16, 0.35, 0.35, 0.35, 0.11);
+                    sl.sendParticles(ParticleTypes.BUBBLE_POP, target.getX(), target.getY() + 1.0, target.getZ(), 8, 0.25, 0.25, 0.25, 0.06);
+                    sl.sendParticles(ParticleTypes.CLOUD, target.getX(), target.getY() + 1.1, target.getZ(), 3, 0.2, 0.15, 0.2, 0.02);
                     sl.sendParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY() + 1.0, target.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
                 }
                 this.level().playSound(null, target.blockPosition(), SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 0.9F, pullMode ? 1.45F : 1.3F);

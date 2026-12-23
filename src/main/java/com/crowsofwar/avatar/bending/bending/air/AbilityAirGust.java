@@ -4,6 +4,7 @@ import com.crowsofwar.avatar.bending.bending.Ability;
 import com.crowsofwar.avatar.bending.bending.BendingAi;
 import com.crowsofwar.avatar.entity.EntityAirGust;
 import com.crowsofwar.avatar.registry.AvatarEntities;
+import com.crowsofwar.avatar.util.AvatarPlayerTick;
 import com.crowsofwar.avatar.util.data.Bender;
 import com.crowsofwar.avatar.util.data.ctx.AbilityContext;
 import net.minecraft.sounds.SoundEvents;
@@ -31,8 +32,10 @@ public class AbilityAirGust extends Ability {
             Vec3 eye = entity.getEyePosition();
             Vec3 look = entity.getLookAngle();
             float speed = this.getProperty(SPEED, ctx, 20.0F) * 0.05F;
+            float scale = AvatarPlayerTick.getMasteryVisualScale(entity);
             gust.setPos(eye.x + look.x, eye.y + look.y, eye.z + look.z);
             gust.setOwner(entity);
+            gust.setEntitySize(0.8F * scale, 0.8F * scale);
             gust.setVelocity(look.scale(speed));
             gust.setPush(this.getProperty(KNOCKBACK, ctx, 2.0F));
             gust.setLifeTime(this.getIntProperty(LIFETIME, ctx, 20));

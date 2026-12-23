@@ -2,6 +2,7 @@ package com.crowsofwar.avatar.network;
 
 import com.crowsofwar.avatar.network.packets.PacketCCelestialEvent;
 import com.crowsofwar.avatar.network.packets.PacketCEnergyUnlockAnim;
+import com.crowsofwar.avatar.network.packets.PacketCMeditate;
 import com.crowsofwar.avatar.network.packets.PacketCSpiritVoice;
 import com.crowsofwar.avatar.network.packets.PacketCErrorMessage;
 import com.crowsofwar.avatar.network.packets.PacketCOpenSkillCard;
@@ -21,6 +22,7 @@ import com.crowsofwar.avatar.network.packets.PacketSParticleCollideEvent;
 import com.crowsofwar.avatar.network.packets.PacketSRequestData;
 import com.crowsofwar.avatar.network.packets.PacketSSendViewStatus;
 import com.crowsofwar.avatar.network.packets.PacketSSkillsMenu;
+import com.crowsofwar.avatar.network.packets.PacketSMeditate;
 import com.crowsofwar.avatar.network.packets.PacketSToggleAvatarState;
 import com.crowsofwar.avatar.network.packets.PacketSUnlockBending;
 import com.crowsofwar.avatar.network.packets.PacketSUseAbility;
@@ -65,6 +67,7 @@ public final class AvatarNetwork {
         registrar.playToClient(PacketCCelestialEvent.TYPE, PacketCCelestialEvent.STREAM_CODEC, PacketHandlerClient::handleCelestialEvent);
         registrar.playToClient(PacketCEnergyUnlockAnim.TYPE, PacketCEnergyUnlockAnim.STREAM_CODEC, PacketHandlerClient::handleEnergyUnlockAnim);
         registrar.playToClient(PacketCSpiritVoice.TYPE, PacketCSpiritVoice.STREAM_CODEC, PacketHandlerClient::handleSpiritVoice);
+        registrar.playToClient(PacketCMeditate.TYPE, PacketCMeditate.STREAM_CODEC, PacketHandlerClient::handleMeditate);
 
         // Serverbound (Client -> Server): 18 packets
         registrar.playToServer(PacketSUseAbility.TYPE, PacketSUseAbility.STREAM_CODEC, PacketHandlerServer::handleUseAbility);
@@ -84,6 +87,7 @@ public final class AvatarNetwork {
         registrar.playToServer(PacketSParticleCollideEvent.TYPE, PacketSParticleCollideEvent.STREAM_CODEC, PacketHandlerServer::handleParticleCollideEvent);
         registrar.playToServer(PacketSServerGliding.TYPE, PacketSServerGliding.STREAM_CODEC, PacketHandlerServer::handleServerGliding);
         registrar.playToServer(PacketSToggleAvatarState.TYPE, PacketSToggleAvatarState.STREAM_CODEC, PacketHandlerServer::handleToggleAvatarState);
+        registrar.playToServer(PacketSMeditate.TYPE, PacketSMeditate.STREAM_CODEC, PacketHandlerServer::handleMeditate);
     }
 
     public static void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {

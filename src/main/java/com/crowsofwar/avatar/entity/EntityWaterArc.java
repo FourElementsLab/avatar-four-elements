@@ -13,9 +13,12 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -29,6 +32,8 @@ import org.jetbrains.annotations.Nullable;
 public class EntityWaterArc extends EntityArc implements IWaterEntity {
     private static final EntityDataAccessor<Optional<Behavior<?>>> SYNC_BEHAVIOR =
             SynchedEntityData.defineId(EntityWaterArc.class, AvatarDataSerializers.BEHAVIOR_SERIALIZER);
+    private static final EntityDataAccessor<Float> SYNC_ARC_SCALE =
+            SynchedEntityData.defineId(EntityWaterArc.class, EntityDataSerializers.FLOAT);
 
     private float damageMult = 1.0F;
     private int flightTicks = 0;
@@ -38,18 +43,30 @@ public class EntityWaterArc extends EntityArc implements IWaterEntity {
         this.setAbilityName("water_arc");
         this.setElement(BendingStyleIds.WATER);
         this.putsOutFires = true;
+        this.controlPointSpacing = 0.55;
+        this.initControlPoints(7);
     }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(SYNC_BEHAVIOR, Optional.of(new WaterArcBehavior.Idle()));
+        builder.define(SYNC_ARC_SCALE, 1.0F);
     }
 
     @Override
     @Nullable
     public LivingEntity getController() {
         return this.getBehavior() instanceof WaterArcBehavior.PlayerControlled ? this.getOwner() : null;
+    }
+
+    private void spawnImpactFoamBurst(double x, double y, double z) {
+        if (this.level() instanceof ServerLevel sl) {
+            float scale = this.getArcScale();
+            sl.sendParticles(ParticleTypes.SPLASH, x, y, z, Math.round(14 * scale), 0.35 * scale, 0.30 * scale, 0.35 * scale, 0.12);
+            sl.sendParticles(ParticleTypes.BUBBLE_POP, x, y, z, Math.round(8 * scale), 0.25 * scale, 0.25 * scale, 0.25 * scale, 0.06);
+            sl.sendParticles(ParticleTypes.CLOUD, x, y + 0.1, z, Math.round(4 * scale), 0.22 * scale, 0.15 * scale, 0.22 * scale, 0.03);
+        }
     }
 
     @Override
@@ -67,18 +84,21 @@ public class EntityWaterArc extends EntityArc implements IWaterEntity {
         }
 
         if (this.level().isClientSide) {
+            float scale = this.getArcScale();
             for (int i = 0; i < 3; i++) {
-                double ox = (this.random.nextDouble() - 0.5) * 0.45;
-                double oy = (this.random.nextDouble() - 0.5) * 0.4;
-                double oz = (this.random.nextDouble() - 0.5) * 0.45;
+                double ox = (this.random.nextDouble() - 0.5) * 0.48 * scale;
+                double oy = (this.random.nextDouble() - 0.5) * 0.42 * scale;
+                double oz = (this.random.nextDouble() - 0.5) * 0.48 * scale;
                 this.level().addParticle(ParticleTypes.SPLASH, this.getX() + ox, this.getY() + 0.25 + oy, this.getZ() + oz, 0.0, 0.06, 0.0);
             }
-            // White water foam crest & bubble spray
+            // White water foam crest & bubble spray (CLOUD foam only while flying so it doesn't block aim)
             if (this.tickCount % 2 == 0) {
-                double fx = (this.random.nextDouble() - 0.5) * 0.35;
-                double fz = (this.random.nextDouble() - 0.5) * 0.35;
-                this.level().addParticle(ParticleTypes.CLOUD, this.getX() + fx, this.getY() + 0.32, this.getZ() + fz, 0.0, 0.02, 0.0);
-                this.level().addParticle(ParticleTypes.BUBBLE_POP, this.getX() - fx, this.getY() + 0.22, this.getZ() - fz, 0.0, 0.04, 0.0);
+                double fx = (this.random.nextDouble() - 0.5) * 0.35 * scale;
+                double fz = (this.random.nextDouble() - 0.5) * 0.35 * scale;
+                if (this.getController() == null) {
+                    this.level().addParticle(ParticleTypes.CLOUD, this.getX() + fx, this.getY() + 0.28, this.getZ() + fz, 0.0, 0.02, 0.0);
+                }
+                this.level().addParticle(ParticleTypes.BUBBLE_POP, this.getX() - fx, this.getY() + 0.20, this.getZ() - fz, 0.0, 0.04, 0.0);
             }
             return;
         }
@@ -94,7 +114,7 @@ public class EntityWaterArc extends EntityArc implements IWaterEntity {
             if (owner != null) {
                 Vec3 currPos = this.position();
                 AABB currBox = this.getBoundingBox();
-                AABB sweptBox = prevBox.minmax(currBox).inflate(0.4);
+                AABB sweptBox = prevBox.minmax(currBox).inflate(0.4 * this.getArcScale());
                 List<Entity> collisions = this.level().getEntities(this, sweptBox, this::canCollideWith);
                 if (collisions.size() > 1) {
                     collisions.sort(Comparator.comparingDouble(e -> e.distanceToSqr(prevPos)));
@@ -105,7 +125,7 @@ public class EntityWaterArc extends EntityArc implements IWaterEntity {
                     if (!hit.isAlive() || hit.isSpectator() || !DamageUtils.isDamageable(owner, hit)) {
                         continue;
                     }
-                    AABB expandedTarget = hit.getBoundingBox().inflate(0.45);
+                    AABB expandedTarget = hit.getBoundingBox().inflate(0.45 * this.getArcScale());
                     boolean intersects = expandedTarget.intersects(currBox)
                             || expandedTarget.intersects(prevBox)
                             || expandedTarget.contains(startCenter)
@@ -125,6 +145,7 @@ public class EntityWaterArc extends EntityArc implements IWaterEntity {
                         hit.push(dir.x * 0.65, 0.2, dir.z * 0.65);
                         hit.hurtMarked = true;
                     }
+                    spawnImpactFoamBurst(hit.getX(), hit.getY() + hit.getBbHeight() * 0.5, hit.getZ());
                     this.level().playSound(null, this.blockPosition(), SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 0.8F, 1.0F);
                     this.discard();
                     return;
@@ -132,6 +153,7 @@ public class EntityWaterArc extends EntityArc implements IWaterEntity {
             }
 
             if (this.flightTicks >= 80 || this.horizontalCollision || this.verticalCollision) {
+                spawnImpactFoamBurst(this.getX(), this.getY() + 0.2, this.getZ());
                 this.level().playSound(null, this.blockPosition(), SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 0.7F, 1.1F);
                 this.discard();
             }
@@ -145,6 +167,14 @@ public class EntityWaterArc extends EntityArc implements IWaterEntity {
 
     public void setBehavior(WaterArcBehavior behavior) {
         this.entityData.set(SYNC_BEHAVIOR, Optional.ofNullable(behavior));
+    }
+
+    public float getArcScale() {
+        return this.entityData.get(SYNC_ARC_SCALE);
+    }
+
+    public void setArcScale(float scale) {
+        this.entityData.set(SYNC_ARC_SCALE, Mth.clamp(scale, 0.75F, 2.0F));
     }
 
     public float getDamageMult() {

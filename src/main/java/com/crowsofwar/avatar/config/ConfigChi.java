@@ -28,10 +28,10 @@ public final class ConfigChi {
 
     private ConfigChi(ModConfigSpec.Builder builder) {
         builder.comment("Chi regeneration and capacity settings").push("chi");
-        this.regenPerSecond = builder.defineInRange("regenPerSecond", 0.25, 0.0, 100.0);
+        this.regenPerSecond = builder.defineInRange("regenPerSecond", 0.50, 0.0, 100.0);
         this.regenInCombat = builder.defineInRange("regenInCombat", 0.5, 0.0, 100.0);
-        this.availablePerSecond = builder.defineInRange("availablePerSecond", 1.0, 0.0, 100.0);
-        this.maxAvailableChi = builder.defineInRange("maxAvailableChi", 12.0, 1.0, 1000.0);
+        this.availablePerSecond = builder.defineInRange("availablePerSecond", 1.5, 0.0, 100.0);
+        this.maxAvailableChi = builder.defineInRange("maxAvailableChi", 15.0, 1.0, 1000.0);
         this.regenInBed = builder.defineInRange("regenInBed", 2.0, 0.0, 100.0);
         this.regenInWater = builder.defineInRange("regenInWater", 1.0, 0.0, 100.0);
         this.regenOnEarth = builder.defineInRange("regenOnEarth", 1.0, 0.0, 100.0);

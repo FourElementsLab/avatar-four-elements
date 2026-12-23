@@ -1,6 +1,8 @@
 package com.crowsofwar.avatar.entity.data;
 
 import com.crowsofwar.avatar.entity.EntityLightningSpear;
+import com.crowsofwar.avatar.util.data.BendingData;
+import com.crowsofwar.avatar.util.data.StatusControlController;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.LivingEntity;
@@ -43,6 +45,17 @@ public abstract class LightningSpearBehavior extends Behavior<EntityLightningSpe
             if (owner == null || !owner.isAlive()) {
                 entity.noPhysics = false;
                 return new Thrown();
+            }
+            if (!entity.level().isClientSide) {
+                BendingData data = BendingData.get(owner);
+                if (data == null || !data.hasStatusControl(StatusControlController.THROW_LIGHTNINGSPEAR) || entity.tickCount > 120) {
+                    if (data != null && data.hasStatusControl(StatusControlController.THROW_LIGHTNINGSPEAR)) {
+                        data.removeStatusControl(StatusControlController.THROW_LIGHTNINGSPEAR);
+                    }
+                    entity.noPhysics = false;
+                    entity.setVelocity(owner.getLookAngle().scale(2.1));
+                    return new Thrown();
+                }
             }
             entity.noPhysics = true;
             Vec3 target = owner.getEyePosition().add(owner.getLookAngle().scale(2.3));

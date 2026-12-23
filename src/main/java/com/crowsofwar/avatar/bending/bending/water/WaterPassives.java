@@ -2,6 +2,7 @@ package com.crowsofwar.avatar.bending.bending.water;
 
 import com.crowsofwar.avatar.Avatar;
 import com.crowsofwar.avatar.config.ConfigChi;
+import com.crowsofwar.avatar.util.AvatarPlayerTick;
 import com.crowsofwar.avatar.util.data.BendingData;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -21,7 +22,7 @@ public final class WaterPassives {
         }
         BendingData data = BendingData.getFromEntity(player);
         if (data != null && data.hasBendingId(Waterbending.ID)) {
-            data.chi().changeTotalChi(ConfigChi.INSTANCE.regenInWater.get().floatValue());
+            AvatarPlayerTick.addPassiveElementChi(data, ConfigChi.INSTANCE.regenInWater.get().floatValue());
         }
     }
 }

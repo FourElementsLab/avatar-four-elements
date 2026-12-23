@@ -1,12 +1,11 @@
 package com.crowsofwar.avatar.bending.bending.air.statctrls;
 
+import com.crowsofwar.avatar.entity.AvatarEntity;
 import com.crowsofwar.avatar.entity.EntityCloudBall;
 import com.crowsofwar.avatar.entity.data.CloudburstBehavior;
 import com.crowsofwar.avatar.util.data.StatusControl;
 import com.crowsofwar.avatar.util.data.ctx.BendingContext;
-import java.util.List;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.phys.AABB;
 
 public class StatCtrlThrowCloudBall extends StatusControl {
     public StatCtrlThrowCloudBall() {
@@ -16,18 +15,10 @@ public class StatCtrlThrowCloudBall extends StatusControl {
     @Override
     public boolean execute(BendingContext ctx) {
         LivingEntity entity = ctx.getBenderEntity();
-        if (entity == null || ctx.getWorld() == null) {
-            return true;
-        }
-        AABB box = entity.getBoundingBox().inflate(16.0);
-        List<EntityCloudBall> balls = ctx.getWorld().getEntitiesOfClass(
-                EntityCloudBall.class,
-                box,
-                b -> b.getOwner() == entity && b.getCloudburstBehavior() instanceof CloudburstBehavior.PlayerControlled
-        );
-        for (EntityCloudBall ball : balls) {
+        EntityCloudBall ball = AvatarEntity.lookupOwnedEntity(ctx.getWorld(), EntityCloudBall.class, entity);
+        if (ball != null) {
             ball.setCloudburstBehavior(new CloudburstBehavior.Thrown());
-            ball.setVelocity(entity.getLookAngle().scale(1.45));
+            ball.setVelocity(entity.getLookAngle().scale(1.3));
         }
         return true;
     }

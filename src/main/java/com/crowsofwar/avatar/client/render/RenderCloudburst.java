@@ -11,12 +11,8 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 
-/**
- * Classic Avatar Mod 2 double-cube Cloudburst renderer upgraded to crisp opaque white-and-grey pixel art:
- * two nested counter-rotating solid cubes (zero sphere, zero transparency).
- */
 public class RenderCloudburst extends EntityRenderer<EntityCloudBall> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Avatar.MODID, "textures/entity/cloudburst.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Avatar.MODID, "textures/entity/air-bubble.png");
 
     public RenderCloudburst(EntityRendererProvider.Context context) {
         super(context);
@@ -24,24 +20,22 @@ public class RenderCloudburst extends EntityRenderer<EntityCloudBall> {
 
     @Override
     public void render(EntityCloudBall entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
-        float baseSize = Math.max(0.62F, entity.getSize() * 0.62F);
-        float spin = (entity.tickCount + partialTick) * 16.0F;
-        VertexConsumer consumer = buffer.getBuffer(RenderType.entitySolid(TEXTURE));
+        float size = Math.max(0.65F, entity.getSize() * 0.65F);
+        float spin = (entity.tickCount + partialTick) * 12.0F;
+        VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(TEXTURE));
 
-        // Outer rotating white cube
         poseStack.pushPose();
-        poseStack.translate(0.0F, baseSize * 0.55F, 0.0F);
+        poseStack.translate(0.0F, size * 0.5F, 0.0F);
         poseStack.mulPose(Axis.YP.rotationDegrees(spin));
-        poseStack.mulPose(Axis.XP.rotationDegrees(spin * 0.65F));
-        RenderUtils.drawTexturedCube(poseStack, consumer, baseSize, packedLight, 0xFFFFFFFF);
+        poseStack.mulPose(Axis.XP.rotationDegrees(spin * 0.6F));
+        RenderUtils.drawTexturedCube(poseStack, consumer, size, packedLight, 0xDDFFFFFF);
         poseStack.popPose();
 
-        // Inner counter-rotating grey cube offset slightly diagonally
         poseStack.pushPose();
-        poseStack.translate(0.0F, baseSize * 0.55F, 0.0F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-spin * 1.35F + 45.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(spin * 0.90F + 35.0F));
-        RenderUtils.drawTexturedCube(poseStack, consumer, baseSize * 0.82F, packedLight, 0xFFCBCBCB);
+        poseStack.translate(0.0F, size * 0.5F, 0.0F);
+        poseStack.mulPose(Axis.YP.rotationDegrees(-spin * 1.4F));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(spin * 0.8F));
+        RenderUtils.drawTexturedCube(poseStack, consumer, size * 0.6F, packedLight, 0xEEFFFFFF);
         poseStack.popPose();
 
         super.render(entity, entityYaw, partialTick, poseStack, buffer, packedLight);

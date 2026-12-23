@@ -2,9 +2,11 @@ package com.crowsofwar.avatar.bending.bending.air;
 
 import com.crowsofwar.avatar.bending.bending.Ability;
 import com.crowsofwar.avatar.bending.bending.BendingAi;
+import com.crowsofwar.avatar.entity.AvatarEntity;
 import com.crowsofwar.avatar.entity.EntityCloudBall;
 import com.crowsofwar.avatar.entity.data.CloudburstBehavior;
 import com.crowsofwar.avatar.registry.AvatarEntities;
+import com.crowsofwar.avatar.util.AvatarPlayerTick;
 import com.crowsofwar.avatar.util.data.Bender;
 import com.crowsofwar.avatar.util.data.StatusControlController;
 import com.crowsofwar.avatar.util.data.ctx.AbilityContext;
@@ -23,7 +25,17 @@ public class AbilityCloudBurst extends Ability {
     public void execute(AbilityContext ctx) {
         Level level = ctx.getWorld();
         LivingEntity entity = ctx.getBenderEntity();
-        if (level == null || level.isClientSide || !ctx.getBender().consumeChi(this.getChiCost(ctx))) {
+        if (level == null || level.isClientSide) {
+            return;
+        }
+        EntityCloudBall existing = AvatarEntity.lookupControlledEntity(level, EntityCloudBall.class, entity);
+        if (existing != null) {
+            existing.setCloudburstBehavior(new CloudburstBehavior.Thrown());
+            existing.setVelocity(entity.getLookAngle().scale(1.3));
+            ctx.getData().removeStatusControl(StatusControlController.THROW_CLOUDBURST);
+            return;
+        }
+        if (!ctx.getBender().consumeChi(this.getChiCost(ctx))) {
             return;
         }
         EntityCloudBall ball = AvatarEntities.CLOUDBURST.get().create(level);
@@ -33,6 +45,7 @@ public class AbilityCloudBurst extends Ability {
             ball.setOwner(entity);
             ball.setCloudburstBehavior(new CloudburstBehavior.PlayerControlled());
             ball.setDamage(this.getProperty(DAMAGE, ctx, 3.0F));
+            ball.setSize(AvatarPlayerTick.getMasteryVisualScale(entity));
             level.addFreshEntity(ball);
             ctx.getData().addStatusControl(StatusControlController.THROW_CLOUDBURST);
         }

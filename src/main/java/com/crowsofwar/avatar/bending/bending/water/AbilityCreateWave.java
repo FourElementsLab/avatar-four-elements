@@ -4,6 +4,7 @@ import com.crowsofwar.avatar.bending.bending.Ability;
 import com.crowsofwar.avatar.bending.bending.BendingAi;
 import com.crowsofwar.avatar.entity.EntityWave;
 import com.crowsofwar.avatar.registry.AvatarEntities;
+import com.crowsofwar.avatar.util.AvatarPlayerTick;
 import com.crowsofwar.avatar.util.data.Bender;
 import com.crowsofwar.avatar.util.data.ctx.AbilityContext;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,8 +29,10 @@ public class AbilityCreateWave extends Ability {
         EntityWave wave = AvatarEntities.WAVE.get().create(level);
         if (wave != null) {
             Vec3 look = new Vec3(entity.getLookAngle().x, 0.0, entity.getLookAngle().z).normalize();
+            float scale = AvatarPlayerTick.getMasteryVisualScale(entity);
             wave.setPos(entity.getX() + look.x * 2.0, entity.getY(), entity.getZ() + look.z * 2.0);
             wave.setOwner(entity);
+            wave.setEntitySize(2.0F * scale, 1.8F * scale);
             wave.setVelocity(look.scale(this.getProperty(SPEED, ctx, 14.0F) * 0.05F));
             wave.setDamage(this.getProperty(DAMAGE, ctx, 3.0F));
             wave.setLifeTime(this.getIntProperty(LIFETIME, ctx, 40));

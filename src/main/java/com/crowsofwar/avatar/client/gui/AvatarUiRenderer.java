@@ -23,6 +23,7 @@ import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.resources.language.I18n;
@@ -257,21 +258,33 @@ public class AvatarUiRenderer implements LayeredDraw.Layer {
     private void renderShieldHealth(GuiGraphics graphics, Minecraft mc, Player player, int screenW, int screenH) {
         EntityAirBubble airBubble = AvatarEntity.lookupControlledEntity(player.level(), EntityAirBubble.class, player);
         if (airBubble != null && airBubble.getOwner() == player) {
-            drawShieldHearts(graphics, player, screenW, screenH, airBubble.getHealth(), Math.max(1.0F, airBubble.getMaxHealth()), 0);
+            boolean unbreakable = airBubble.getMaxHealth() < 0.0F;
+            float maxHp = unbreakable ? 2.0F : Math.max(1.0F, airBubble.getMaxHealth());
+            float hp = unbreakable ? 2.0F : airBubble.getHealth();
+            drawShieldHearts(graphics, mc, player, screenW, screenH, hp, maxHp, 0, unbreakable);
         }
         EntityIceShield iceShield = AvatarEntity.lookupControlledEntity(player.level(), EntityIceShield.class, player);
         if (iceShield != null && iceShield.getOwner() == player) {
-            drawShieldHearts(graphics, player, screenW, screenH, iceShield.getHealth(), Math.max(1.0F, iceShield.getMaxHealth()), 9);
+            boolean unbreakable = iceShield.getMaxHealth() < 0.0F;
+            float maxHp = unbreakable ? 2.0F : Math.max(1.0F, iceShield.getMaxHealth());
+            float hp = unbreakable ? 2.0F : iceShield.getHealth();
+            drawShieldHearts(graphics, mc, player, screenW, screenH, hp, maxHp, 9, unbreakable);
         }
     }
 
-    private void drawShieldHearts(GuiGraphics graphics, Player player, int screenW, int screenH, float health, float maxHealth, int textureV) {
+    private void drawShieldHearts(GuiGraphics graphics, Minecraft mc, Player player, int screenW, int screenH, float health, float maxHealth, int textureV, boolean unbreakable) {
         int x = screenW / 2 - 91;
         int y = screenH - (player.isCreative() ? 39 : (player.getArmorValue() > 0 ? 59 : 49));
-        int hearts = Math.max(1, (int) Math.ceil(maxHealth / 2.0F));
+        int hearts = unbreakable ? 1 : Math.max(1, (int) Math.ceil(maxHealth / 2.0F));
 
         RenderSystem.enableBlend();
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        if (unbreakable) {
+            // Single luminous gold shield + infinity symbol for unbreakable Level 4-1 shield
+            float pulse = 0.88F + 0.12F * Mth.sin(player.tickCount * 0.16F);
+            RenderSystem.setShaderColor(1.0F * pulse, 0.82F * pulse, 0.22F * pulse, 1.0F);
+        } else {
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        }
         for (int i = 0; i < hearts; i++) {
             int hx = x + i * 9;
             graphics.blit(AvatarUiTextures.SHIELD_HEALTH, hx, y, 0, textureV, 9, 9, 256, 256);
@@ -281,6 +294,10 @@ public class AvatarUiRenderer implements LayeredDraw.Layer {
             } else if (diff == 1) {
                 graphics.blit(AvatarUiTextures.SHIELD_HEALTH, hx, y, 27, textureV, 9, 9, 256, 256);
             }
+        }
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        if (unbreakable && mc != null && mc.font != null) {
+            graphics.drawString(mc.font, "∞", x + 11, y + 1, 0xFFD84A, true);
         }
     }
 

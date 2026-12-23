@@ -4,6 +4,8 @@ import com.crowsofwar.avatar.entity.EntityFloatingBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import com.crowsofwar.avatar.util.data.BendingData;
+import com.crowsofwar.avatar.util.data.StatusControlController;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
@@ -99,6 +101,18 @@ public abstract class FloatingBlockBehavior extends Behavior<EntityFloatingBlock
             LivingEntity owner = entity.getOwner();
             if (owner == null || !owner.isAlive()) {
                 return new Fall();
+            }
+            if (!entity.level().isClientSide) {
+                BendingData data = BendingData.get(owner);
+                boolean hasCtrl = data != null && (data.hasStatusControl(StatusControlController.THROW_BLOCK)
+                        || data.hasStatusControl(StatusControlController.PLACE_BLOCK));
+                if (!hasCtrl || entity.tickCount > 240) {
+                    if (data != null) {
+                        data.removeStatusControl(StatusControlController.THROW_BLOCK);
+                        data.removeStatusControl(StatusControlController.PLACE_BLOCK);
+                    }
+                    return new Fall();
+                }
             }
             Vec3 look = owner.getLookAngle();
             Vec3 side = new Vec3(-look.z, 0.0, look.x);

@@ -26,8 +26,11 @@ public final class SleepChiRegenHandler {
         BendingData data = BendingData.getFromEntity(player);
         if (data != null && level.getDayTime() % 24000L <= 2L) {
             Chi chi = data.chi();
-            chi.setAvailableChi(ConfigChi.INSTANCE.maxAvailableChi.get().floatValue());
             chi.changeTotalChi(ConfigStats.INSTANCE.sleepChiRegen.get().floatValue());
+            float targetAvail = AvatarPlayerTick.getEffectiveMaxAvailableChi(data);
+            if (chi.getAvailableChi() < targetAvail) {
+                chi.setAvailableChi(targetAvail);
+            }
         }
     }
 }

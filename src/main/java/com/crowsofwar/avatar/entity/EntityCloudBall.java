@@ -56,7 +56,7 @@ public class EntityCloudBall extends EntityOffensive {
             double ox = (this.random.nextDouble() - 0.5) * 0.6;
             double oy = (this.random.nextDouble() - 0.5) * 0.6;
             double oz = (this.random.nextDouble() - 0.5) * 0.6;
-            this.level().addParticle(ParticleTypes.WHITE_SMOKE, this.getX() + ox, this.getY() + 0.3 + oy, this.getZ() + oz, 0.0, 0.01, 0.0);
+            this.level().addParticle(ParticleTypes.CLOUD, this.getX() + ox, this.getY() + 0.3 + oy, this.getZ() + oz, 0.0, 0.01, 0.0);
         }
     }
 

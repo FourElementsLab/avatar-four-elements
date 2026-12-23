@@ -70,7 +70,7 @@ Unofficial Avatar bending mod for **NeoForge 1.21.1** — four elements, sub-ele
      ```bash
      ./gradlew build
      ```
-3. The compiled mod JAR will be located in `build/libs/` (e.g., `avatarmod-3.2.0-beta.jar`).
+3. The compiled mod JAR will be located in `build/libs/` (e.g., `avatarmod-3.2.2-beta.jar`).
 
 ---
 

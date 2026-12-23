@@ -54,8 +54,48 @@ public class RenderSpiritBody extends HumanoidMobRenderer<EntitySpiritBody, Play
 
     private final ModelPart[] avatarAccessories;
 
+    private static final class SpiritBodyModel extends PlayerModel<EntitySpiritBody> {
+        SpiritBodyModel(ModelPart root) {
+            super(root, false);
+        }
+
+        @Override
+        public void setupAnim(EntitySpiritBody entity, float limbSwing, float limbSwingAmount,
+                              float ageInTicks, float netHeadYaw, float headPitch) {
+            super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+            if (!entity.isCutsceneGhost()) {
+                float breath = Mth.sin(ageInTicks * 0.08F) * 0.03F;
+                this.head.xRot = 0.08F + breath * 0.5F;
+                this.head.yRot = 0.0F;
+                this.body.xRot = 0.04F;
+                this.body.yRot = 0.0F;
+                // Seated lotus legs (folded horizontally so they rest flush on the ground, never sinking)
+                this.leftLeg.xRot = -1.48F;
+                this.leftLeg.yRot = -0.45F;
+                this.leftLeg.zRot = 0.14F;
+                this.rightLeg.xRot = -1.48F;
+                this.rightLeg.yRot = 0.45F;
+                this.rightLeg.zRot = -0.14F;
+                // Calm meditation hands resting on knees
+                this.leftArm.xRot = -0.78F + breath;
+                this.leftArm.yRot = 0.48F;
+                this.leftArm.zRot = -0.18F;
+                this.rightArm.xRot = -0.78F + breath;
+                this.rightArm.yRot = -0.48F;
+                this.rightArm.zRot = 0.18F;
+                // Sync outer skin layers so sleeves/pants/jacket/hat match the lotus pose
+                this.hat.copyFrom(this.head);
+                this.jacket.copyFrom(this.body);
+                this.leftSleeve.copyFrom(this.leftArm);
+                this.rightSleeve.copyFrom(this.rightArm);
+                this.leftPants.copyFrom(this.leftLeg);
+                this.rightPants.copyFrom(this.rightLeg);
+            }
+        }
+    }
+
     public RenderSpiritBody(EntityRendererProvider.Context context) {
-        super(context, new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false), 0.45F);
+        super(context, new SpiritBodyModel(context.bakeLayer(ModelLayers.PLAYER)), 0.45F);
         this.addLayer(new HumanoidArmorLayer<>(
                 this,
                 new HumanoidArmorModel<>(context.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)),
@@ -168,20 +208,10 @@ public class RenderSpiritBody extends HumanoidMobRenderer<EntitySpiritBody, Play
         }
 
         poseStack.pushPose();
-        float bob = Mth.sin((entity.tickCount + partialTicks) * 0.08F) * 0.04F;
-        poseStack.translate(0.0, -0.45 + bob, 0.0);
-
-        PlayerModel<EntitySpiritBody> model = this.getModel();
-        model.riding = true;
+        // Legs are folded horizontally in SpiritBodyModel.setupAnim; -0.42 places seated hips right on top of the ground
+        float bob = Mth.sin((entity.tickCount + partialTicks) * 0.08F) * 0.025F;
+        poseStack.translate(0.0, -0.42 + bob, 0.0);
         super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
-        model.leftArm.xRot = -0.65F;
-        model.leftArm.yRot = 0.35F;
-        model.rightArm.xRot = -0.65F;
-        model.rightArm.yRot = -0.35F;
-        model.leftLeg.xRot = -1.45F;
-        model.leftLeg.yRot = -0.35F;
-        model.rightLeg.xRot = -1.45F;
-        model.rightLeg.yRot = 0.35F;
         poseStack.popPose();
     }
 
